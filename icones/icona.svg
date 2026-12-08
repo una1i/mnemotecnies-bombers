@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#d71920"/>
+  <!-- banda reflectant de la casaca -->
+  <rect x="0" y="352" width="512" height="56" fill="#ffd200"/>
+  <rect x="0" y="372" width="512" height="16" fill="#c9ccd1"/>
+  <!-- flama -->
+  <path fill="#ffffff" d="M262 72c10 52-14 84-40 112-30 32-62 62-62 112 0 58 44 96 96 96s96-38 96-96c0-40-18-70-38-92 2 26-8 46-26 54 10-42-2-92-26-186z"/>
+  <path fill="#ffd200" d="M256 236c-6 28-44 44-44 82 0 28 20 48 44 48s44-20 44-48c0-22-10-36-22-48 0 14-6 24-16 26 4-22 0-40-6-60z"/>
+</svg>
