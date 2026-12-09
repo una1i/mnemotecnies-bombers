@@ -7,19 +7,19 @@
 <link rel="icon" href="icones/icona-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icones/icona-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#d71920">
+<meta name="theme-color" content="#0c1322">
 <meta name="apple-mobile-web-app-title" content="Mnemotècnies">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE study tool for the Bombers de la Generalitat exam: plain, direct, encouraging
    IDEA the station board: temari as numbered plates, progress as the reflective stripe of the uniform
    COLOUR red #d71920, reflective yellow #ffd200, silver #c9ccd1, ink #16181a, cool grey ground
    TYPE Barlow Condensed 800 for plates, numbers and titles + Inter for reading
-   LAYOUT red app bar + stripe; home = temari list with progress; tema = cards; practica = one card at a time */
-:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#0f1113);--card:light-dark(#ffffff,#1a1d20);--ink:light-dark(#16181a,#f1f2f3);--soft:light-dark(#f4f5f6,#23272b);--line:light-dark(#d6dade,#343a40);--red:#d71920;--yel:#ffd200;--sil:#c9ccd1;--mut:light-dark(#555b61,#aab1b8);--ok:#1f8a4c;--warn:#b35c00;--track:light-dark(#dde1e5,#2b3036);--plate:light-dark(#16181a,#000)}
+   LAYOUT dark study app: home = greeting, stats, recommendation, temari; bottom tab bar; tema = cards; practica = one card at a time */
+:root{color-scheme:dark;--bg:#0c1322;--card:#172134;--card2:#1e2a40;--ink:#eef2f8;--soft:#1e2a40;--line:#2a3753;--red:#e0123a;--yel:#d4a24c;--gold:#d4a24c;--sil:#c9ccd1;--mut:#94a0b8;--ok:#22a95a;--warn:#c27a1a;--track:#2a3650;--plate:#0c1322;--r:22px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--hdr,76px) + 60px)}
 html:has(body.editing){scroll-padding-top:calc(var(--hdr,76px) + 140px)}
@@ -39,7 +39,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand img{width:40px;height:40px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .brand b{display:block;font:800 24px/1 "Barlow Condensed",sans-serif}
 .brand small{display:block;font-size:12px;line-height:1.2;opacity:.9}
-.stripe{height:12px;background:linear-gradient(var(--yel) 0 33%,var(--sil) 33% 67%,var(--yel) 67%)}
 .search{position:relative;flex:1;max-width:520px;margin-left:auto;z-index:8}
 .sbox{display:flex;align-items:center;gap:8px;border-radius:12px;padding:0 12px;background:#fff;color:#16181a}
 .sbox svg{width:20px;height:20px;flex:none;color:#666}
@@ -270,6 +269,119 @@ footer.peu .wrap{display:flex;gap:8px;align-items:flex-start}
  #infoDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
  #infoDlg .dlg{max-height:100dvh;height:100%}#infoDlg .body{padding:10px 8px;flex:1}
 }
+
+/* ===== aspecte d'app d'estudi (fosc) ===== */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% -10%,#16223a 0,var(--bg) 60%) fixed var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--gold)}
+.appbar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand img{border-radius:11px;box-shadow:none}
+.brand small{color:var(--mut);opacity:1}
+.sbox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+.sbox input{color:var(--ink)}.sbox svg{color:var(--mut)}
+.sbox:focus-within{box-shadow:0 0 0 2px var(--gold)}
+.res{border-radius:18px;background:var(--card2)}
+.res mark{background:var(--gold)}
+.edbtn{border:1px solid var(--line);background:var(--card);border-radius:16px}
+.edbtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c1322}
+.edbar{background:var(--card2);color:var(--ink);border-bottom:1px solid var(--line)}
+.edbar .pill{border-color:var(--line);color:var(--ink)}
+.edbar .pill.solid{background:var(--red);border-color:var(--red);color:#fff}
+.pill{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c1322}
+.plate{background:#0f1a2d;color:var(--gold);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.prog{height:8px;border-radius:4px}
+.prog i{background:linear-gradient(90deg,#b8862f,var(--gold));border-radius:4px}
+.prog.ok i{background:linear-gradient(90deg,#178a47,var(--ok))}
+.cta{border-radius:16px;font:700 17px Inter,sans-serif;min-height:54px;box-shadow:0 8px 22px -8px rgba(224,18,58,.7)}
+.cta.alt{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+/* inici */
+.hello{padding:8px 0 18px}
+.hello .sub{margin:0;color:var(--gold);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.hello h1{margin:2px 0 6px;font:800 clamp(40px,8vw,58px)/1 Inter,sans-serif;letter-spacing:-.03em}
+.hello .sub2{margin:0;color:var(--mut);max-width:58ch;display:flex;align-items:flex-start;gap:8px;font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.tile{background:var(--card);border-radius:var(--r);padding:16px;display:grid;gap:10px;align-content:start;border:1px solid var(--line)}
+.tile .lb{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px;font-weight:600}
+.tile .lb svg{width:18px;height:18px;color:var(--gold);flex:none}
+.tile .v{font:800 34px/1 Inter,sans-serif;letter-spacing:-.02em}
+.tile .v small{font-size:15px;color:var(--mut);font-weight:600;letter-spacing:0;margin-left:4px}
+.tile .ft{font-size:12.5px;color:var(--mut)}
+.reco{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;margin-bottom:12px}
+.reco .k{margin:0;color:var(--gold);font-size:13px;font-weight:700}
+.reco .rt{display:flex;gap:14px;align-items:center}
+.reco .rt .plate{min-width:58px;height:58px;font-size:34px}
+.reco h2{margin:0;font:700 21px/1.2 Inter,sans-serif}
+.reco p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.reco .cta{width:100%}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.quick a{display:grid;justify-items:center;gap:8px;padding:14px 6px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;text-align:center}
+.quick a span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#0f1a2d;color:var(--gold)}
+.quick a svg{width:22px;height:22px}
+.quick a:hover{border-color:var(--gold)}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.fm>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.fm h3{margin:0 0 10px;font:700 15px Inter,sans-serif;display:flex;align-items:center;gap:8px}
+.fm h3 i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.fm .bad h3 i{background:var(--red)}
+.fm ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fm li a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:#0f1a2d;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.fm li a b{color:var(--mut);font-weight:600}
+.fm .empty{margin:0;color:var(--mut);font-size:13.5px}
+.sech{margin:6px 0 12px}
+.sech h2{font:800 24px Inter,sans-serif;letter-spacing:-.01em}
+.temari{gap:10px}
+.temari button.row{border:1px solid var(--line);border-radius:20px;padding:14px}
+.temari button.row:hover{border-color:var(--gold)}
+.temari .tx b{font:700 16.5px/1.25 Inter,sans-serif}
+.temari .pct{font:700 16px Inter,sans-serif}
+.temari .plate{min-width:50px;height:50px;font-size:28px}
+.guia{border:1px solid var(--line);border-radius:var(--r)}
+.guia summary{font:700 18px Inter,sans-serif}
+.guia h3{font:700 17px Inter,sans-serif}
+.rule div{background:#0f1a2d;border-radius:14px}
+.rule b{color:var(--gold);font-family:Inter,sans-serif;font-size:16px;font-weight:700;margin-bottom:2px}
+/* tema */
+.thead h1{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,4vw,38px)}
+.thead .plate{border-radius:20px}
+.tstat{border:1px solid var(--line);border-radius:var(--r)}
+.bar{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sec h2{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(21px,3vw,26px)}
+.sec h2 i{width:10px;height:22px;border-radius:5px}
+.card{border-radius:var(--r);border:1px solid var(--line);padding:22px 18px 18px;background:linear-gradient(var(--c),var(--c)) 18px 0/56px 5px no-repeat,var(--card)}
+.card h3{font-size:18px}
+.unit,.legend .unit{background:#0f1a2d}
+.know{border-radius:12px}
+/* practica i finestres */
+.pract .ph{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.pract .ph h2{font:700 19px/1.15 Inter,sans-serif}
+.pract .ph h2 small{color:var(--mut);opacity:1}
+.xbtn{border:1px solid var(--line);background:var(--card)}
+.pcard,.popts,.pend{border-radius:26px;border:1px solid var(--line)}
+.pcard{background:linear-gradient(var(--c),var(--c)) 20px 0/64px 6px no-repeat,var(--card)}
+.pcount b{font-family:Inter,sans-serif;font-size:20px}
+.pacts{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px)}
+.pacts button{border-radius:16px;font:700 17px Inter,sans-serif}
+.b-show{background:var(--red);color:#fff}
+.b-ko{color:#ff6b84;box-shadow:inset 0 0 0 1.5px #ff6b84!important}
+.opt{border:1px solid var(--line);border-radius:18px}
+.opt b{font:700 17px Inter,sans-serif}
+.opt:hover{border-color:var(--gold)}
+.pend .big{font-family:Inter,sans-serif}
+.popts h3{font:800 24px Inter,sans-serif}
+dialog{border-radius:24px;border:1px solid var(--line)}
+.dlg header{background:var(--card2);color:var(--ink);border-bottom:1px solid var(--line)}
+.dlg header h2{font:700 20px Inter,sans-serif}
+.dlg header button{border:1px solid var(--line);color:var(--ink)}
+input[type=text],select,textarea{background:#0f1a2d;border-radius:12px}
+/* barra de pestanyes */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,#0a1020 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.tabbar a{flex:1;max-width:140px;display:grid;justify-items:center;gap:3px;padding:6px 4px;border-radius:14px;color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:600}
+.tabbar a svg{width:24px;height:24px}
+.tabbar a[aria-current=page]{color:var(--gold);background:rgba(212,162,76,.1)}
+body.editing .tabbar{display:none}
+footer.peu{padding-bottom:16px}
+@media(max-width:600px){.tiles .tile .v{font-size:28px}.fm{grid-template-columns:1fr}.hello{padding-top:2px}}
+@media(min-width:900px){#vInici{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}#vInici[hidden]{display:none}#vInici>.hello,#vInici>.sech,#vInici>.temari,#vInici>.guia{grid-column:1/-1}#vInici>.tiles,#vInici>.quick{grid-column:1}#vInici>.reco{grid-column:2;grid-row:2/4}#vInici>.fm{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -282,7 +394,6 @@ footer.peu .wrap{display:flex;gap:8px;align-items:flex-start}
       <div class="res" id="res" role="listbox" hidden></div></div>
     <button class="edbtn" id="edBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg><span id="edLbl">Edita</span></button>
   </div>
-  <div class="stripe" aria-hidden="true"></div>
 </header>
 <div class="edbar hidden" id="edbar"><div class="wrap">
   <div class="msg" id="stMsg">—</div>
@@ -295,14 +406,16 @@ footer.peu .wrap{display:flex;gap:8px;align-items:flex-start}
 </div></div>
 <main id="main" class="wrap">
   <section class="view" id="vInici">
-    <div class="homehead">
-      <div>
-        <h1><span id="txTitol"></span><button class="pen" data-ed="text" data-k="titol" aria-label="Edita el títol"></button></h1>
-        <p><span id="txIntro"></span><button class="pen" data-ed="text" data-k="intro" aria-label="Edita la presentació"></button></p>
-      </div>
-      <div class="resum" id="resum"></div>
+    <div class="hello">
+      <p class="sub"><span id="txTitol"></span><button class="pen" data-ed="text" data-k="titol" aria-label="Edita el títol"></button></p>
+      <h1 id="hola">Hola!</h1>
+      <p class="sub2"><span id="txIntro"></span><button class="pen" data-ed="text" data-k="intro" aria-label="Edita la presentació"></button></p>
     </div>
-    <div class="sech"><h2>Temari</h2><span id="temCount"></span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="reco" id="reco"></div>
+    <div class="quick" id="quick"></div>
+    <div class="fm" id="fm"></div>
+    <div class="sech" id="temariH"><h2>Temari</h2><span id="temCount"></span></div>
     <ol class="temari" id="temari"><li><p>Carregant…</p></li></ol>
     <details class="guia" id="legwrap"><summary>Com funcionen les fitxes <small>regles i objectes de les unitats</small></summary>
       <div class="rule" id="rules"></div>
@@ -318,6 +431,12 @@ footer.peu .wrap{display:flex;gap:8px;align-items:flex-start}
     <div id="cards"></div>
   </section>
 </main>
+<nav class="tabbar" id="tabbar" aria-label="Navegació principal">
+  <a href="#/" data-tab="inici"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Inici</a>
+  <a href="#/temari" data-tab="temari"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Temari</a>
+  <a href="#/practica" data-tab="practica"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>Practica</a>
+  <a href="#/guia" data-tab="guia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Fitxes</a>
+</nav>
 <section class="pract" id="vPract" hidden aria-modal="true" role="dialog" aria-labelledby="pTit"></section>
 <footer class="peu"><div class="wrap"><span id="txPeu"></span><button class="pen" data-ed="text" data-k="peu" aria-label="Edita el peu"></button></div></footer>
 <dialog id="infoDlg"><form method="dialog" class="dlg"><header><h2 id="iTit">Context al temari</h2><button value="x" aria-label="Tanca">×</button></header><div class="body" id="iBody"></div></form></dialog>
@@ -446,12 +565,43 @@ function textos(){const t=D.textos;$('txTitol').textContent=t.titol;$('txIntro')
   for(const b of document.querySelectorAll('.pen:empty'))b.innerHTML=PENSVG}
 function legend(){$('legend').innerHTML=D.unitats.map((u,i)=>chip([u.o,u.u],i)).join('')+`<button class="add" data-add="unit">+ Objecte</button>`;$('legsum').textContent=`Objectes de les unitats (${D.unitats.length})`}
 
+
+const IC={
+ book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'};
+/* temps de pràctica i darrera pràctica per tema (només en aquest dispositiu) */
+const TM='mnemo-temps',PR='mnemo-practicat';
+const tempsTot=()=>+(lsGet(TM)||0)||0;
+const sumaTemps=ms=>{if(ms>0)lsSet(TM,String(tempsTot()+Math.min(ms,3*3600e3)))};
+let practicat={};try{practicat=JSON.parse(lsGet(PR)||'{}')||{}}catch(e){practicat={}}
+const fmtT=ms=>{const m=Math.round(ms/60000);return m<60?`${m}<small>min</small>`:`${Math.floor(m/60)}<small>h</small> ${m%60}<small>min</small>`};
+const nomCurt=t=>{const p=parts(t);return /^\d+$/.test(p.n)?'Tema '+p.n:p.tit};
+function recomana(){
+  const ts=D.temes.map(t=>({t,s:stats(t)})).filter(x=>x.s.tot&&x.s.ok<x.s.tot);
+  if(!ts.length)return null;
+  const last=ts.find(x=>x.t.id==lsGet('mnemo-ultim'));
+  if(last&&!(practicat[last.t.id]>Date.now()-6*3600e3))return last;
+  return ts.slice().sort((a,b)=>(practicat[a.t.id]||0)-(practicat[b.t.id]||0))[0];
+}
 let view='inici';
 function renderInici(){
-  const all=D.temes.map(stats),tot=all.reduce((a,s)=>a+s.tot,0),ok=all.reduce((a,s)=>a+s.ok,0);
-  const last=D.temes.find(t=>t.id==lsGet('mnemo-ultim'));
-  $('resum').innerHTML=`<div class="fig"><b>${ok}</b><span>de ${tot} targetes que ja saps</span></div>${bar({tot,ok})}`+
-    (last?`<a class="cta" href="#/t/${encodeURIComponent(last.id)}">${PLAY}Continua: ${esc(parts(last).n.length<3?'Tema '+parts(last).n:parts(last).tit)}</a>`:(D.temes[0]?`<a class="cta" href="#/t/${encodeURIComponent(D.temes[0].id)}">${PLAY}Comença pel ${esc(D.temes[0].nom.split('·')[0].trim())}</a>`:''));
+  const all=D.temes.map(stats),tot=all.reduce((a,s)=>a+s.tot,0),ok=all.reduce((a,s)=>a+s.ok,0),pc=tot?Math.round(100*ok/tot):0;
+  const tt=tempsTot();
+  $('tiles').innerHTML=`<div class="tile"><span class="lb">${IC.book}Temari après</span><span class="v">${pc}<small>%</small></span>${bar({tot,ok})}<span class="ft">${ok} de ${tot} targetes</span></div>
+    <div class="tile"><span class="lb">${IC.clock}Temps total</span><span class="v">${tt?fmtT(tt):'0<small>min</small>'}</span><span class="ft">${Object.keys(practicat).length?'Temes practicats: '+Object.keys(practicat).filter(id=>D.temes.some(t=>t.id==id)).length:'Encara no has practicat'}</span></div>`;
+  const r=recomana();
+  $('reco').innerHTML=r?`<p class="k">Avui et recomanem</p><div class="rt"><span class="plate">${esc(parts(r.t).n)}</span><div><h2>${esc(parts(r.t).tit)}</h2><p>${r.s.tot-r.s.ok} targetes per repassar · ${pct(r.s)}% après</p></div></div>${bar(r.s)}<a class="cta" href="#/t/${encodeURIComponent(r.t.id)}/practica">${PLAY}Comença a practicar</a>`
+    :(tot?`<p class="k">Avui et recomanem</p><h2>Ho tens tot après</h2><p>Repassa qualsevol tema per no oblidar-lo.</p>`:'');
+  $('reco').hidden=!$('reco').innerHTML;
+  $('quick').innerHTML=`<a href="#/practica"><span>${IC.play}</span>Practica</a><a href="#/temari"><span>${IC.book}</span>Temari</a><a href="#/guia"><span>${IC.grid}</span>Fitxes</a>`;
+  const prac=D.temes.map((t,i)=>({t,s:all[i]})).filter(x=>x.s.tot&&(practicat[x.t.id]||x.s.ok));
+  const chipT=x=>`<li><a href="#/t/${encodeURIComponent(x.t.id)}">${esc(nomCurt(x.t))} <b>${pct(x.s)}%</b></a></li>`;
+  const fort=prac.filter(x=>x.s.ok).sort((a,b)=>pct(b.s)-pct(a.s)).slice(0,3);
+  const fluix=prac.filter(x=>x.s.ok<x.s.tot&&!fort.includes(x)).sort((a,b)=>pct(a.s)-pct(b.s)).slice(0,3);
+  $('fm').innerHTML=`<div class="good"><h3><i></i>Punts forts</h3>${fort.length?`<ul>${fort.map(chipT).join('')}</ul>`:'<p class="empty">Marca targetes que ja saps i apareixeran aquí.</p>'}</div>
+    <div class="bad"><h3><i></i>Punts a millorar</h3>${fluix.length?`<ul>${fluix.map(chipT).join('')}</ul>`:'<p class="empty">Practica un tema per saber què has de reforçar.</p>'}</div>`;
   $('temCount').textContent=D.temes.length==1?'1 tema':D.temes.length+' temes';
   $('temari').innerHTML=D.temes.map((t,i)=>{const p=parts(t),s=all[i],pc=pct(s);
     return `<li><button class="row" data-t="${i}"><span class="plate">${esc(p.n)}</span><span class="tx"><b>${esc(p.tit)}</b><small>${t.N.length} xifres · ${t.W.length} paraules clau</small>${bar(s)}</span><span class="pct${s.tot&&s.ok==s.tot?' done':''}">${pc}%</span></button></li>`}).join('')+
@@ -484,18 +634,24 @@ function setTema(i){tema=D.temes[i]||D.temes[0];filt='tot';reorder();render()}
 function reorder(){order=groups()}
 
 /* rutes: #/ inici · #/t/<tema> · #/t/<tema>/practica */
+function tabs(cur){for(const a of document.querySelectorAll('#tabbar a')){if(a.dataset.tab==cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
 function route(){
   if(!D)return;
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')),m=h.match(/^t\/([^/]+)(\/practica)?/);
+  if(h=='practica'){const r=recomana()||(D.temes[0]&&{t:D.temes[0]});if(r){location.replace('#/t/'+encodeURIComponent(r.t.id)+'/practica');return}}
   const t=m&&D.temes.find(x=>x.id==m[1]);
   if(t){const nou=t!==tema||view!='tema';if(t!==tema){tema=t;filt='tot'}view='tema';lsSet('mnemo-ultim',t.id);render();if(nou&&!m[2])scrollTo(0,0);
-    if(m[2]){if(!P)startPract();}else if(P)closePract(true)}
-  else{const was=view;view='inici';if(P)closePract(true);render();if(was!='inici')scrollTo(0,0)}
+    if(m[2]){if(!P)startPract();}else if(P)closePract(true);tabs(m[2]?'practica':'temari')}
+  else{const was=view;view='inici';if(P)closePract(true);render();
+    if(h=='temari'){tabs('temari');$('temariH').scrollIntoView({behavior:was=='inici'?'smooth':'auto'})}
+    else if(h=='guia'){tabs('guia');$('legwrap').open=true;$('legwrap').scrollIntoView({behavior:was=='inici'?'smooth':'auto'})}
+    else{tabs('inici');if(was!='inici')scrollTo(0,0)}}
 }
 addEventListener('hashchange',route);
 const goTema=t=>{location.hash='#/t/'+encodeURIComponent(t.id)};
 function hdr(){const a=$('appbar');if(a)document.documentElement.style.setProperty('--hdr',a.offsetHeight+'px')}
 addEventListener('resize',hdr);
+addEventListener('pagehide',()=>{if(P){sumaTemps(Date.now()-P.t0);P.t0=Date.now()}});
 
 $('temari').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)goTema(D.temes[+b.dataset.t])});
 $('edBtn').addEventListener('click',()=>{editing=!editing;closePract(true);render()});
@@ -517,7 +673,7 @@ function startPract(){
   const s=stats(tema),blocNom=filt=='tot'?'':filt=='pc'?'Paraules clau':((tema.blocs.find(b=>b.id==filt)||{}).nom||'');
   const pool=()=>{const it=[];tema.N.forEach((c,i)=>{if(filt=='tot'||filt==c.b)it.push({k:'N',i,key:keyN(tema,c)})});tema.W.forEach((w,i)=>{if(filt=='tot'||filt=='pc')it.push({k:'W',i,key:keyW(tema,w)})});return it};
   const it=pool(),pend=it.filter(x=>!sap(x.key));
-  P={items:[],pos:0,ok:0,ko:[],shown:false,hard:lsGet('mnemo-dificil')=='1',bloc:blocNom};
+  P={items:[],pos:0,ok:0,ko:[],shown:false,hard:lsGet('mnemo-dificil')=='1',bloc:blocNom,t0:Date.now()};
   document.body.style.overflow='hidden';$('vPract').hidden=false;
   pHead();
   $('pBody').innerHTML=`<div class="popts"><h3>Què vols practicar?</h3><p>Et sortiran les targetes d'una en una i en ordre aleatori. Digues la resposta en veu alta i després comprova-la.</p>
@@ -532,7 +688,7 @@ function pHead(){
   const p=parts(tema);
   $('vPract').innerHTML=`<div class="ph"><div class="wrap"><h2 id="pTit">Practica<small>${esc(tema.nom)}${P.bloc?' · '+esc(P.bloc):''}</small></h2><button class="xbtn" id="pX" aria-label="Surt de la pràctica">×</button></div></div><div class="pbody" id="pBody"></div><div class="pacts" id="pActs" hidden></div>`;
 }
-function pGo(list){P.items=shuffle(list);P.pos=0;P.ok=0;P.ko=[];P.hard=$('pHard')?$('pHard').checked:P.hard;lsSet('mnemo-dificil',P.hard?'1':'0');pShow()}
+function pGo(list){practicat[tema.id]=Date.now();lsSet(PR,JSON.stringify(practicat));P.items=shuffle(list);P.pos=0;P.ok=0;P.ko=[];P.hard=$('pHard')?$('pHard').checked:P.hard;lsSet('mnemo-dificil',P.hard?'1':'0');pShow()}
 function pShow(){
   const x=P.items[P.pos];if(!x)return pEnd();
   P.shown=false;
@@ -568,7 +724,7 @@ function pEnd(){
   const b=$('pBody').querySelector('.cta');if(b)b.focus();
 }
 function closePract(fromRoute){
-  if(!P)return;P=null;$('vPract').hidden=true;$('vPract').innerHTML='';document.body.style.overflow='';
+  if(!P)return;sumaTemps(Date.now()-P.t0);P=null;$('vPract').hidden=true;$('vPract').innerHTML='';document.body.style.overflow='';
   if(!fromRoute&&/\/practica$/.test(location.hash))history.back();
   else if(tema&&view=='tema')renderTema();
 }
