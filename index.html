@@ -7,7 +7,7 @@
 <link rel="icon" href="icones/icona-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icones/icona-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0c1322">
+<meta name="theme-color" content="#111214">
 <meta name="apple-mobile-web-app-title" content="Mnemotècnies">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
    COLOUR red #d71920, reflective yellow #ffd200, silver #c9ccd1, ink #16181a, cool grey ground
    TYPE Barlow Condensed 800 for plates, numbers and titles + Inter for reading
    LAYOUT dark study app: home = greeting, stats, recommendation, temari; bottom tab bar; tema = cards; practica = one card at a time */
-:root{color-scheme:dark;--bg:#0c1322;--card:#172134;--card2:#1e2a40;--ink:#eef2f8;--soft:#1e2a40;--line:#2a3753;--red:#e0123a;--yel:#d4a24c;--gold:#d4a24c;--sil:#c9ccd1;--mut:#94a0b8;--ok:#22a95a;--warn:#c27a1a;--track:#2a3650;--plate:#0c1322;--r:22px}
+:root{color-scheme:dark;--bg:#111214;--card:#1c1e21;--card2:#25282c;--ink:#f2f3f4;--soft:#25282c;--line:#34383d;--red:#e0123a;--yel:#ffd000;--gold:#ffd000;--sil:#c9ccd1;--mut:#a3a8ae;--ok:#22a95a;--warn:#c27a1a;--track:#2d3136;--plate:#111214;--r:22px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--hdr,76px) + 60px)}
 html:has(body.editing){scroll-padding-top:calc(var(--hdr,76px) + 140px)}
@@ -271,7 +271,7 @@ footer.peu .wrap{display:flex;gap:8px;align-items:flex-start}
 }
 
 /* ===== aspecte d'app d'estudi (fosc) ===== */
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% -10%,#16223a 0,var(--bg) 60%) fixed var(--bg)}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% -10%,#1d1f23 0,var(--bg) 60%) fixed var(--bg)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--gold)}
 .appbar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand img{border-radius:11px;box-shadow:none}
@@ -282,15 +282,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .res{border-radius:18px;background:var(--card2)}
 .res mark{background:var(--gold)}
 .edbtn{border:1px solid var(--line);background:var(--card);border-radius:16px}
-.edbtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c1322}
+.edbtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#16181a}
 .edbar{background:var(--card2);color:var(--ink);border-bottom:1px solid var(--line)}
 .edbar .pill{border-color:var(--line);color:var(--ink)}
 .edbar .pill.solid{background:var(--red);border-color:var(--red);color:#fff}
 .pill{border:1px solid var(--line);color:var(--ink);background:var(--card)}
-.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c1322}
-.plate{background:#0f1a2d;color:var(--gold);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#16181a}
+.plate{background:#151619;color:var(--gold);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
 .prog{height:8px;border-radius:4px}
-.prog i{background:linear-gradient(90deg,#b8862f,var(--gold));border-radius:4px}
+.prog i{background:linear-gradient(90deg,#e6b400,var(--gold));border-radius:4px}
 .prog.ok i{background:linear-gradient(90deg,#178a47,var(--ok))}
 .cta{border-radius:16px;font:700 17px Inter,sans-serif;min-height:54px;box-shadow:0 8px 22px -8px rgba(224,18,58,.7)}
 .cta.alt{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
@@ -315,7 +315,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .reco .cta{width:100%}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 .quick a{display:grid;justify-items:center;gap:8px;padding:14px 6px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;text-align:center}
-.quick a span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#0f1a2d;color:var(--gold)}
+.quick a span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#151619;color:var(--gold)}
 .quick a svg{width:22px;height:22px}
 .quick a:hover{border-color:var(--gold)}
 .fm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
@@ -324,7 +324,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .fm h3 i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .fm .bad h3 i{background:var(--red)}
 .fm ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.fm li a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:#0f1a2d;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.fm li a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:#151619;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
 .fm li a b{color:var(--mut);font-weight:600}
 .fm .empty{margin:0;color:var(--mut);font-size:13.5px}
 .sech{margin:6px 0 12px}
@@ -338,7 +338,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .guia{border:1px solid var(--line);border-radius:var(--r)}
 .guia summary{font:700 18px Inter,sans-serif}
 .guia h3{font:700 17px Inter,sans-serif}
-.rule div{background:#0f1a2d;border-radius:14px}
+.rule div{background:#151619;border-radius:14px}
 .rule b{color:var(--gold);font-family:Inter,sans-serif;font-size:16px;font-weight:700;margin-bottom:2px}
 /* tema */
 .thead h1{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,4vw,38px)}
@@ -349,7 +349,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sec h2 i{width:10px;height:22px;border-radius:5px}
 .card{border-radius:var(--r);border:1px solid var(--line);padding:22px 18px 18px;background:linear-gradient(var(--c),var(--c)) 18px 0/56px 5px no-repeat,var(--card)}
 .card h3{font-size:18px}
-.unit,.legend .unit{background:#0f1a2d}
+.unit,.legend .unit{background:#151619}
 .know{border-radius:12px}
 /* practica i finestres */
 .pract .ph{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
@@ -372,12 +372,12 @@ dialog{border-radius:24px;border:1px solid var(--line)}
 .dlg header{background:var(--card2);color:var(--ink);border-bottom:1px solid var(--line)}
 .dlg header h2{font:700 20px Inter,sans-serif}
 .dlg header button{border:1px solid var(--line);color:var(--ink)}
-input[type=text],select,textarea{background:#0f1a2d;border-radius:12px}
+input[type=text],select,textarea{background:#151619;border-radius:12px}
 /* barra de pestanyes */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,#0a1020 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,#0c0d0e 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .tabbar a{flex:1;max-width:140px;display:grid;justify-items:center;gap:3px;padding:6px 4px;border-radius:14px;color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:600}
 .tabbar a svg{width:24px;height:24px}
-.tabbar a[aria-current=page]{color:var(--gold);background:rgba(212,162,76,.1)}
+.tabbar a[aria-current=page]{color:var(--gold);background:rgba(255,208,0,.1)}
 body.editing .tabbar{display:none}
 footer.peu{padding-bottom:16px}
 @media(max-width:600px){.tiles .tile .v{font-size:28px}.fm{grid-template-columns:1fr}.hello{padding-top:2px}}
