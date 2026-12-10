@@ -382,6 +382,33 @@ body.editing .tabbar{display:none}
 footer.peu{padding-bottom:16px}
 @media(max-width:600px){.tiles .tile .v{font-size:28px}.fm{grid-template-columns:1fr}.hello{padding-top:2px}}
 @media(min-width:900px){#vInici{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}#vInici[hidden]{display:none}#vInici>.hello,#vInici>.sech,#vInici>.temari,#vInici>.guia{grid-column:1/-1}#vInici>.tiles,#vInici>.quick{grid-column:1}#vInici>.reco{grid-column:2;grid-row:2/4}#vInici>.fm{grid-column:1/-1}}
+
+/* test tipus examen */
+.eops{display:grid;gap:10px}
+.eop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 16px/1.3 Inter,sans-serif;cursor:pointer}
+.eop .ltr{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#151619;color:var(--gold);font-weight:800}
+.eop:hover:not([disabled]){border-color:var(--gold)}
+.eop[disabled]{cursor:default;opacity:.55}
+.eop.good{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card2))}
+.eop.good .ltr{background:var(--ok);color:#fff}
+.eop.bad{opacity:1;border-color:#ff5a74;background:color-mix(in srgb,#ff5a74 16%,var(--card2))}
+.eop.bad .ltr{background:#ff5a74;color:#fff}
+.epista{border-radius:16px;background:#151619;border:1px dashed var(--gold);padding:12px 14px;display:grid;gap:8px}
+.epista>b{color:var(--gold);font-size:13px}
+.efb p{margin:0 0 8px}
+.okc{color:#4fd18a}.koc{color:#ff6b84}
+.b-hint{background:var(--card2);color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)!important}
+.b-hint[disabled]{opacity:.5}
+.plate.bad{color:#ff6b84}
+.alt-mode{border-top:1px solid var(--line);padding-top:10px}
+.alt-mode summary{cursor:pointer;color:var(--mut);font-size:14px;font-weight:600;min-height:40px;display:flex;align-items:center}
+.alt-mode .opt{margin-top:10px}
+.elist{width:100%;text-align:left;display:grid;gap:6px}
+.elist h4{margin:0;font-size:14px;color:#ff6b84}
+.elist p{margin:0;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:#151619;font-size:14px}
+.elist p span{color:var(--mut)}
+.resb{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:auto}
+.resb.ok{color:#4fd18a}.resb.ko{color:#ff6b84}
 </style>
 </head>
 <body>
@@ -551,13 +578,14 @@ const keysOf=t=>[...t.N.map(c=>keyN(t,c)),...t.W.map(w=>keyW(t,w))];
 const stats=t=>{const k=keysOf(t);return {tot:k.length,ok:k.filter(sap).length}};
 const pct=s=>s.tot?Math.round(100*s.ok/s.tot):0;
 const bar=(s,cls)=>`<span class="prog${s.tot&&s.ok==s.tot?' ok':''} ${cls||''}" role="progressbar" aria-valuemin="0" aria-valuemax="${s.tot}" aria-valuenow="${s.ok}" aria-label="Targetes que ja saps"><i style="width:${pct(s)}%"></i></span>`;
+const resB=k=>{const r=typeof RS!='undefined'&&RS[k];return r?`<span class="resb ${r.r?'ok':'ko'}">${r.r?'✓ Encertada':'✗ Fallada'} al darrer test · ${r.ok} encerts, ${r.ko} errors</span>`:''};
 const knowBtn=k=>`<div class="cfoot"><button class="know" data-know="${esc(k)}" aria-pressed="${sap(k)}">${CHECK}${sap(k)?'Ja la sé':'Marca que la saps'}</button></div>`;
 
 /* nom del tema: «Tema 3 · PRL i EPI» → número 3 i títol */
 const parts=t=>{const m=String(t.nom).match(/^Tema\s*(\d+)\s*[·:.\-–]?\s*(.*)$/i);if(m)return {n:m[1],tit:m[2]||t.nom};const w=String(t.nom).replace(/[^A-Za-zÀ-ÿ]/g,'');return {n:(w[0]||'·').toUpperCase(),tit:t.nom}};
 
-const card=(c,i)=>{const k=keyN(tema,c);return `<article ${i!=null?`data-card="N:${i}"`:''} class="card${i!=null&&hasX(c.x)?' hasinfo':''}${i!=null&&sap(k)?' known':''}">${info('N',i,c.x)}${i!=null?pen('card',i,'Edita la targeta'):''}${mine(c)}${i!=null&&editing&&alerts(c).length?'<span class="warnb">⚠ Revisa</span>':''}<h3>${esc(c.t)}</h3><div class="pegs">${peg(c.p)}${chip(c.u)}${chip(c.d)}</div><div class="num">${esc(c.n)}</div><p class="scene">${c.e||''}</p>${i!=null&&!editing?knowBtn(k):''}</article>`};
-const wcard=(w,i)=>{const k=keyW(tema,w);return `<article ${i!=null?`data-card="W:${i}"`:''} class="card words${i!=null&&hasX(w.x)?' hasinfo':''}${i!=null&&sap(k)?' known':''}">${info('W',i,w.x)}${i!=null?pen('word',i,'Edita la paraula clau'):''}${mine(w)}<span class="tag">${esc(w.g)}</span><div class="phr">${esc(w.f)}</div>${(w.l||[]).map(([k,v])=>`<div class="w"><span class="k">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}${i!=null&&!editing?knowBtn(k):''}</article>`};
+const card=(c,i)=>{const k=keyN(tema,c);return `<article ${i!=null?`data-card="N:${i}"`:''} class="card${i!=null&&hasX(c.x)?' hasinfo':''}${i!=null&&sap(k)?' known':''}">${info('N',i,c.x)}${i!=null?pen('card',i,'Edita la targeta'):''}${mine(c)}${i!=null&&editing&&alerts(c).length?'<span class="warnb">⚠ Revisa</span>':''}<h3>${esc(c.t)}</h3><div class="pegs">${peg(c.p)}${chip(c.u)}${chip(c.d)}</div><div class="num">${esc(c.n)}</div><p class="scene">${c.e||''}</p>${i!=null&&!editing?resB(k)+knowBtn(k):''}</article>`};
+const wcard=(w,i)=>{const k=keyW(tema,w);return `<article ${i!=null?`data-card="W:${i}"`:''} class="card words${i!=null&&hasX(w.x)?' hasinfo':''}${i!=null&&sap(k)?' known':''}">${info('W',i,w.x)}${i!=null?pen('word',i,'Edita la paraula clau'):''}${mine(w)}<span class="tag">${esc(w.g)}</span><div class="phr">${esc(w.f)}</div>${(w.l||[]).map(([k,v])=>`<div class="w"><span class="k">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}${i!=null&&!editing?resB(k)+knowBtn(k):''}</article>`};
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const groups=()=>{const g={};for(const b of tema.blocs)g[b.id]=tema.N.filter(c=>c.b==b.id);g.pc=tema.W;return g};
 function textos(){const t=D.textos;$('txTitol').textContent=t.titol;$('txIntro').textContent=t.intro;$('txPeu').textContent=t.peu;
@@ -588,20 +616,22 @@ function recomana(){
 let view='inici';
 function renderInici(){
   const all=D.temes.map(stats),tot=all.reduce((a,s)=>a+s.tot,0),ok=all.reduce((a,s)=>a+s.ok,0),pc=tot?Math.round(100*ok/tot):0;
-  const tt=tempsTot();
+  const tt=tempsTot(),tests=Object.values(RS).reduce((a,r)=>(a.ok+=r.ok||0,a.ko+=r.ko||0,a),{ok:0,ko:0});
+  const nErr=t=>keysOf(t).filter(k=>RS[k]&&RS[k].r===0).length;
   $('tiles').innerHTML=`<div class="tile"><span class="lb">${IC.book}Temari après</span><span class="v">${pc}<small>%</small></span>${bar({tot,ok})}<span class="ft">${ok} de ${tot} targetes</span></div>
-    <div class="tile"><span class="lb">${IC.clock}Temps total</span><span class="v">${tt?fmtT(tt):'0<small>min</small>'}</span><span class="ft">${Object.keys(practicat).length?'Temes practicats: '+Object.keys(practicat).filter(id=>D.temes.some(t=>t.id==id)).length:'Encara no has practicat'}</span></div>`;
+    <div class="tile"><span class="lb">${IC.clock}Temps total</span><span class="v">${tt?fmtT(tt):'0<small>min</small>'}</span><span class="ft">${tests.ok+tests.ko?`<span class="okc">${tests.ok} encerts</span> · <span class="koc">${tests.ko} errors</span>`:'Encara no has fet cap test'}</span></div>`;
   const r=recomana();
   $('reco').innerHTML=r?`<p class="k">Avui et recomanem</p><div class="rt"><span class="plate">${esc(parts(r.t).n)}</span><div><h2>${esc(parts(r.t).tit)}</h2><p>${r.s.tot-r.s.ok} targetes per repassar · ${pct(r.s)}% après</p></div></div>${bar(r.s)}<a class="cta" href="#/t/${encodeURIComponent(r.t.id)}/practica">${PLAY}Comença a practicar</a>`
     :(tot?`<p class="k">Avui et recomanem</p><h2>Ho tens tot après</h2><p>Repassa qualsevol tema per no oblidar-lo.</p>`:'');
   $('reco').hidden=!$('reco').innerHTML;
   $('quick').innerHTML=`<a href="#/practica"><span>${IC.play}</span>Practica</a><a href="#/temari"><span>${IC.book}</span>Temari</a><a href="#/guia"><span>${IC.grid}</span>Fitxes</a>`;
   const prac=D.temes.map((t,i)=>({t,s:all[i]})).filter(x=>x.s.tot&&(practicat[x.t.id]||x.s.ok));
-  const chipT=x=>`<li><a href="#/t/${encodeURIComponent(x.t.id)}">${esc(nomCurt(x.t))} <b>${pct(x.s)}%</b></a></li>`;
+  const chipT=(x,e)=>`<li><a href="#/t/${encodeURIComponent(x.t.id)}">${esc(nomCurt(x.t))} <b>${e&&nErr(x.t)?nErr(x.t)+' errors':pct(x.s)+'%'}</b></a></li>`;
   const fort=prac.filter(x=>x.s.ok).sort((a,b)=>pct(b.s)-pct(a.s)).slice(0,3);
-  const fluix=prac.filter(x=>x.s.ok<x.s.tot&&!fort.includes(x)).sort((a,b)=>pct(a.s)-pct(b.s)).slice(0,3);
-  $('fm').innerHTML=`<div class="good"><h3><i></i>Punts forts</h3>${fort.length?`<ul>${fort.map(chipT).join('')}</ul>`:'<p class="empty">Marca targetes que ja saps i apareixeran aquí.</p>'}</div>
-    <div class="bad"><h3><i></i>Punts a millorar</h3>${fluix.length?`<ul>${fluix.map(chipT).join('')}</ul>`:'<p class="empty">Practica un tema per saber què has de reforçar.</p>'}</div>`;
+  const ambErr=prac.filter(x=>nErr(x.t)).sort((a,b)=>nErr(b.t)-nErr(a.t));
+  const fluix=(ambErr.length?ambErr:prac.filter(x=>x.s.ok<x.s.tot&&!fort.includes(x)).sort((a,b)=>pct(a.s)-pct(b.s))).slice(0,3);
+  $('fm').innerHTML=`<div class="good"><h3><i></i>Punts forts</h3>${fort.length?`<ul>${fort.map(x=>chipT(x)).join('')}</ul>`:'<p class="empty">Marca targetes que ja saps i apareixeran aquí.</p>'}</div>
+    <div class="bad"><h3><i></i>Punts a millorar</h3>${fluix.length?`<ul>${fluix.map(x=>chipT(x,1)).join('')}</ul>`:'<p class="empty">Practica un tema per saber què has de reforçar.</p>'}</div>`;
   $('temCount').textContent=D.temes.length==1?'1 tema':D.temes.length+' temes';
   $('temari').innerHTML=D.temes.map((t,i)=>{const p=parts(t),s=all[i],pc=pct(s);
     return `<li><button class="row" data-t="${i}"><span class="plate">${esc(p.n)}</span><span class="tx"><b>${esc(p.tit)}</b><small>${t.N.length} xifres · ${t.W.length} paraules clau</small>${bar(s)}</span><span class="pct${s.tot&&s.ok==s.tot?' done':''}">${pc}%</span></button></li>`}).join('')+
@@ -611,8 +641,8 @@ function renderTema(){
   const p=parts(tema),s=stats(tema);
   $('tNum').textContent=p.n;$('tNom').textContent=p.tit;
   $('intro').textContent=tema.sub||(editing?'(Sense descripció)':'');
-  const pend=s.tot-s.ok;
-  $('tStat').innerHTML=`<div><div class="lbl"><b>${s.ok} de ${s.tot}</b> targetes que ja saps${pend?` · en queden ${pend} per repassar`:' · ho tens tot!'}</div>${bar(s)}</div>`+(editing||!s.tot?'':`<button class="cta" id="bPract">${PLAY}Practica</button>`);
+  const pend=s.tot-s.ok,nE=keysOf(tema).filter(k=>RS[k]&&RS[k].r===0).length;
+  $('tStat').innerHTML=`<div><div class="lbl"><b>${s.ok} de ${s.tot}</b> targetes que ja saps${pend?` · en queden ${pend} per repassar`:' · ho tens tot!'}${nE?` · <span class="koc">${nE} errors al darrer test</span>`:''}</div>${bar(s)}</div>`+(editing||!s.tot?'':`<button class="cta" id="bPract">${PLAY}Fes un test</button>`);
   const cnt=id=>id=='tot'?s.tot:id=='pc'?tema.W.length:tema.N.filter(c=>c.b==id).length;
   $('bar').innerHTML=`<button class="pill" data-f="tot" aria-pressed="${filt=='tot'}">Tot (${cnt('tot')})</button>`+tema.blocs.map(b=>`<button class="pill" data-f="${esc(b.id)}" aria-pressed="${filt==b.id}">${esc(b.nom)} (${cnt(b.id)})</button>`).join('')+(tema.W.length||editing?`<button class="pill" data-f="pc" aria-pressed="${filt=='pc'}">Paraules clau (${cnt('pc')})</button>`:'');
   const secs=[...tema.blocs.map((b,i)=>[b.id,b.nom,b.color,i]),['pc','Paraules clau','light-dark(#16181a,#f1f2f3)',null]];
@@ -676,10 +706,17 @@ function startPract(){
   P={items:[],pos:0,ok:0,ko:[],shown:false,hard:lsGet('mnemo-dificil')=='1',bloc:blocNom,t0:Date.now()};
   document.body.style.overflow='hidden';$('vPract').hidden=false;
   pHead();
-  $('pBody').innerHTML=`<div class="popts"><h3>Què vols practicar?</h3><p>Et sortiran les targetes d'una en una i en ordre aleatori. Digues la resposta en veu alta i després comprova-la.</p>
-    <button class="opt" data-go="pend" ${pend.length?'':'disabled'}><span class="plate">${pend.length}</span><b>Les que encara no saps</b><small>${pend.length?'Recomanat per avançar':'Ja les saps totes'}</small></button>
-    <button class="opt" data-go="tot"><span class="plate">${it.length}</span><b>Totes${blocNom?' de '+esc(blocNom):' del tema'}</b><small>Per repassar-ho tot de cop</small></button>
-    <label class="chkrow"><input type="checkbox" id="pHard" ${P.hard?'checked':''}> Mode difícil: amaga també les fitxes</label></div>`;
+  const errs=it.filter(x=>RS[x.key]&&RS[x.key].r===0),exOk=it.filter(x=>esPreg(x));
+  const cnt=l=>l.filter(esPreg).length;
+  $('pBody').innerHTML=`<div class="popts"><h3>Fes un test</h3><p>Preguntes amb 4 opcions. Recorda la història per trobar la resposta. Si no te'n surts, demana una pista.</p>
+    <button class="opt" data-ex="pend" ${cnt(pend)?'':'disabled'}><span class="plate">${cnt(pend)}</span><b>Les que encara no saps</b><small>${cnt(pend)?'Recomanat per avançar':'Ja les saps totes'}</small></button>
+    <button class="opt" data-ex="err" ${cnt(errs)?'':'disabled'}><span class="plate bad">${cnt(errs)}</span><b>Les que has fallat</b><small>${cnt(errs)?'Errors del darrer test de cada pregunta':'Encara no tens errors guardats'}</small></button>
+    <button class="opt" data-ex="tot" ${exOk.length?'':'disabled'}><span class="plate">${exOk.length}</span><b>Totes${blocNom?' de '+esc(blocNom):' del tema'}</b><small>Examen complet en ordre aleatori</small></button>
+    <details class="alt-mode"><summary>Repàs amb targetes, sense opcions</summary>
+    <button class="opt" data-go="pend" ${pend.length?'':'disabled'}><span class="plate">${pend.length}</span><b>Targetes que no saps</b><small>Mires la pregunta i gires la targeta</small></button>
+    <button class="opt" data-go="tot"><span class="plate">${it.length}</span><b>Totes les targetes</b><small>Per repassar-ho tot de cop</small></button>
+    <label class="chkrow"><input type="checkbox" id="pHard" ${P.hard?'checked':''}> Mode difícil: amaga també les fitxes</label></details></div>`;
+  P._err=errs;
   $('pActs').innerHTML='';$('pActs').hidden=true;
   P._it=it;P._pend=pend;
   const f=$('pBody').querySelector('.opt:not([disabled])');if(f)f.focus();
@@ -688,7 +725,7 @@ function pHead(){
   const p=parts(tema);
   $('vPract').innerHTML=`<div class="ph"><div class="wrap"><h2 id="pTit">Practica<small>${esc(tema.nom)}${P.bloc?' · '+esc(P.bloc):''}</small></h2><button class="xbtn" id="pX" aria-label="Surt de la pràctica">×</button></div></div><div class="pbody" id="pBody"></div><div class="pacts" id="pActs" hidden></div>`;
 }
-function pGo(list){practicat[tema.id]=Date.now();lsSet(PR,JSON.stringify(practicat));P.items=shuffle(list);P.pos=0;P.ok=0;P.ko=[];P.hard=$('pHard')?$('pHard').checked:P.hard;lsSet('mnemo-dificil',P.hard?'1':'0');pShow()}
+function pGo(list){if(P)P.mode='tg';practicat[tema.id]=Date.now();lsSet(PR,JSON.stringify(practicat));P.items=shuffle(list);P.pos=0;P.ok=0;P.ko=[];P.hard=$('pHard')?$('pHard').checked:P.hard;lsSet('mnemo-dificil',P.hard?'1':'0');pShow()}
 function pShow(){
   const x=P.items[P.pos];if(!x)return pEnd();
   P.shown=false;
@@ -728,7 +765,88 @@ function closePract(fromRoute){
   if(!fromRoute&&/\/practica$/.test(location.hash))history.back();
   else if(tema&&view=='tema')renderTema();
 }
+
+/* ---------- test tipus examen: 4 opcions, pista, encerts i errors ---------- */
+const RSK='mnemo-resultats';
+let RS={};try{RS=JSON.parse(lsGet(RSK)||'{}')||{}}catch(e){RS={}}
+const guardaRes=(k,ok,pista)=>{const r=RS[k]||{ok:0,ko:0};if(ok)r.ok++;else r.ko++;r.r=ok?1:0;r.p=pista?1:0;r.d=Date.now();RS[k]=r;lsSet(RSK,JSON.stringify(RS));
+  if(!ok)setSap(k,false);else if(!pista)setSap(k,true)};
+const esPreg=x=>{if(x.k=='N'){const c=tema.N[x.i];return c&&String(c.n||'').trim()}const w=tema.W[x.i];return w&&(w.l||[]).some(([k,v])=>(v||k).trim())};
+const forma=s=>String(s).trim().toLowerCase().replace(/\d+/g,'#').replace(/s\b/g,'');
+const muta=s=>{const toks=[...String(s).matchAll(/\d+/g)];const out=new Set();if(!toks.length)return [];
+  for(let n=0;n<60&&out.size<12;n++){const t=toks[Math.floor(Math.random()*toks.length)],v=+t[0];
+    const opts=[v+1,v-1,v+2,v-2,v*2,Math.round(v/2),v+10,v-10,v+5,+String(t[0]).split('').reverse().join('')].filter(x=>(v>0?x>0:x>=0)&&x!=v);
+    const nv=opts[Math.floor(Math.random()*opts.length)];if(nv==null)continue;
+    out.add(String(s).slice(0,t.index)+nv+String(s).slice(t.index+t[0].length))}
+  return [...out].filter(x=>x.trim()!=String(s).trim())};
+function opcionsN(c){
+  const ok=String(c.n).trim(),f=forma(ok),seen=new Set([ok]),tria=[];
+  const add=v=>{v=String(v).trim();if(v&&!seen.has(v)&&tria.length<3){seen.add(v);tria.push(v)}};
+  shuffle(tema.N.filter(x=>x!==c&&forma(x.n)==f)).forEach(x=>add(x.n));
+  shuffle(D.temes.filter(t=>t!==tema).flatMap(t=>t.N).filter(x=>forma(x.n)==f)).slice(0,20).forEach(x=>add(x.n));
+  shuffle(muta(ok)).forEach(add);
+  if(!/\d/.test(ok))shuffle(D.temes.flatMap(t=>t.N).filter(x=>x!==c&&!/\d/.test(x.n))).forEach(x=>add(x.n));
+  shuffle(tema.N.filter(x=>x!==c)).forEach(x=>add(x.n));
+  return shuffle([ok,...tria])}
+function opcionsW(w){
+  const els=(w.l||[]).map(([k,v])=>(v||k).trim()).filter(Boolean),ok=els[Math.floor(Math.random()*els.length)];
+  const seen=new Set(els.map(x=>x.toLowerCase())),tria=[];
+  const add=v=>{v=String(v||'').trim();if(v&&!seen.has(v.toLowerCase())&&tria.length<3){seen.add(v.toLowerCase());tria.push(v)}};
+  shuffle(tema.W.filter(x=>x!==w).flatMap(x=>(x.l||[]).map(([k,v])=>v||k))).forEach(add);
+  shuffle(D.temes.filter(t=>t!==tema).flatMap(t=>t.W).flatMap(x=>(x.l||[]).map(([k,v])=>v||k))).slice(0,40).forEach(add);
+  return {ok,ops:shuffle([ok,...tria])}}
+function eGo(list){
+  list=list.filter(esPreg);if(!list.length)return;
+  practicat[tema.id]=Date.now();lsSet(PR,JSON.stringify(practicat));
+  P.mode='ex';P.items=shuffle(list);P.pos=0;P.ok=0;P.ko=[];P.np=0;eShow()}
+function eShow(){
+  const x=P.items[P.pos];if(!x)return eEnd();
+  const o=x.k=='N'?tema.N[x.i]:tema.W[x.i];
+  const col=x.k=='N'?((tema.blocs.find(b=>b.id==o.b)||{}).color||'#e0123a'):'var(--gold)';
+  let q,ops,ok,pista;
+  if(x.k=='N'){ops=opcionsN(o);ok=String(o.n).trim();q=`<span class="tag">Quina és la xifra?</span><h3>${esc(o.t)}</h3>`;
+    pista=(o.e?`<p class="scene">${o.e}</p>`:'')+`<div class="pegs">${peg(o.p)}${chip(o.u)}${chip(o.d)}</div>`}
+  else{const r=opcionsW(o);ops=r.ops;ok=r.ok;q=`<span class="tag">Quin d'aquests en forma part?</span><h3>${esc(o.g)}</h3>`;
+    pista=`<div class="words"><div class="phr">${esc(o.f)}</div><p class="hint">Inicials: ${(o.l||[]).map(([k])=>esc(k)).join(' · ')}</p></div>`}
+  P.cur={x,o,ok,ops,pista,usedHint:false,done:false};
+  const n=P.items.length;
+  $('pBody').innerHTML=`<div class="pcount"><span>Pregunta <b>${P.pos+1}</b> de ${n}</span><span><span class="okc">${P.ok} encerts</span> · <span class="koc">${P.ko.length} errors</span></span></div>${bar({tot:n,ok:P.pos})}
+    <article class="pcard" style="--c:${col}">${q}
+      <div class="eops" id="eOps">${ops.map((t,i)=>`<button class="eop" data-o="${i}"><span class="ltr">${'ABCD'[i]}</span><span class="tx">${esc(t)}</span></button>`).join('')}</div>
+      <div class="epista" id="ePista" hidden><b>Pista</b>${pista}</div>
+      <div class="efb" id="eFb" hidden></div>
+    </article>`;
+  $('pActs').hidden=false;
+  $('pActs').innerHTML=`<div class="in"><button class="b-hint" id="eHint">💡 Pista</button></div>`;
+}
+function eHint(){const c=P.cur;if(!c||c.done||c.usedHint)return;c.usedHint=true;P.np++;$('ePista').hidden=false;$('eHint').disabled=true;$('eHint').textContent='Pista mostrada';$('ePista').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function eAnswer(i){
+  const c=P.cur;if(!c||c.done)return;c.done=true;
+  const enc=c.ops[i]===c.ok;guardaRes(c.x.key,enc,c.usedHint);
+  if(enc)P.ok++;else P.ko.push(c.x);
+  document.querySelectorAll('#eOps .eop').forEach((b,j)=>{b.disabled=true;if(c.ops[j]===c.ok)b.classList.add('good');else if(j==i)b.classList.add('bad')});
+  const fb=$('eFb');fb.hidden=false;
+  fb.innerHTML=enc?`<p class="okc"><b>Encert!</b>${c.usedHint?' Amb pista: es guarda com a encert, però encara no la marquem com a sabuda.':' Es guarda com a encert.'}</p>`
+    :`<p class="koc"><b>Error.</b> La resposta és <b>${esc(c.ok)}</b>. Es guarda com a error per repassar-la.</p>`+(c.usedHint?'':`<div class="epista">${c.pista}</div>`);
+  $('pActs').innerHTML=`<div class="in"><button class="b-ok" id="eNext">${P.pos+1<P.items.length?'Següent pregunta':'Veure el resultat'}</button></div>`;
+  $('eNext').focus();fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function eEnd(){
+  const n=P.items.length,all=stats(tema);
+  $('pActs').hidden=true;$('pActs').innerHTML='';
+  const nota=n?Math.round(100*P.ok/n)/10:0;
+  $('pBody').innerHTML=`<div class="pend"><p class="big">${P.ok}<small> / ${n}</small></p><p>Nota: <b>${String(nota).replace('.',',')}</b> sobre 10${P.np?` · ${P.np} ${P.np==1?'pista':'pistes'}`:''}</p>${bar({tot:n,ok:P.ok})}
+    ${P.ko.length?`<div class="elist"><h4>Errors guardats</h4>${P.ko.map(x=>{const o=x.k=='N'?tema.N[x.i]:tema.W[x.i];return `<p><span>${esc(x.k=='N'?o.t:o.g)}</span><b>${esc(x.k=='N'?o.n:o.f)}</b></p>`}).join('')}</div>`:'<p>Cap error. Molt bé!</p>'}
+    <p class="hint">Del tema en saps ${all.ok} de ${all.tot}.</p>
+    <div class="btns">${P.ko.length?`<button class="cta" data-exagain="1">${PLAY}Repeteix els ${P.ko.length} errors</button>`:''}<button class="cta alt" id="pBack">Torna al tema</button></div></div>`;
+  const b=$('pBody').querySelector('.cta');if(b)b.focus();
+}
 $('vPract').addEventListener('click',e=>{
+  const ex=e.target.closest('[data-ex]');if(ex){eGo(ex.dataset.ex=='pend'?P._pend:ex.dataset.ex=='err'?P._err:P._it);return}
+  const eo=e.target.closest('[data-o]');if(eo){eAnswer(+eo.dataset.o);return}
+  if(e.target.closest('#eHint')){eHint();return}
+  if(e.target.closest('#eNext')){P.pos++;eShow();return}
+  if(e.target.closest('[data-exagain]')){eGo(P.ko);return}
   if(e.target.closest('#pX')||e.target.closest('#pBack')){closePract(false);return}
   const g=e.target.closest('[data-go]');if(g){pGo(g.dataset.go=='pend'?P._pend:P._it);return}
   if(e.target.closest('[data-again]')){pGo(P.ko);return}
@@ -739,6 +857,10 @@ document.addEventListener('keydown',e=>{
   if(!P||e.target.matches('input,textarea,select')||document.querySelector('dialog[open]'))return;
   if(e.key=='Escape'){closePract(false);return}
   if(!P.items.length||P.pos>=P.items.length)return;
+  if(P.mode=='ex'){const c=P.cur;if(!c)return;const m='1234abcd'.indexOf(e.key.toLowerCase());
+    if(!c.done&&m>=0){e.preventDefault();eAnswer(m%4);return}
+    if(!c.done&&e.key.toLowerCase()=='p'){e.preventDefault();eHint();return}
+    if(c.done&&(e.key=='Enter'||e.key==' ')){e.preventDefault();P.pos++;eShow()}return}
   if(!P.shown&&(e.key==' '||e.key=='Enter')){e.preventDefault();pReveal();return}
   if(P.shown&&(e.key=='1'||e.key=='ArrowLeft')){e.preventDefault();pAnswer(false)}
   if(P.shown&&(e.key=='2'||e.key=='ArrowRight')){e.preventDefault();pAnswer(true)}
