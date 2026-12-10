@@ -409,6 +409,13 @@ footer.peu{padding-bottom:16px}
 .elist p span{color:var(--mut)}
 .resb{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:auto}
 .resb.ok{color:#4fd18a}.resb.ko{color:#ff6b84}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:#151619;border:1px solid var(--line)}
+.seg button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--mut);font:700 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#16181a}
+.plate.good{color:#4fd18a}
+.pcard .scene.big{font-size:19px;line-height:1.5;margin:0}
+.pcard>.phr{font:700 22px/1.3 Inter,sans-serif}
 </style>
 </head>
 <body>
@@ -706,20 +713,9 @@ function startPract(){
   P={items:[],pos:0,ok:0,ko:[],shown:false,hard:lsGet('mnemo-dificil')=='1',bloc:blocNom,t0:Date.now()};
   document.body.style.overflow='hidden';$('vPract').hidden=false;
   pHead();
-  const errs=it.filter(x=>RS[x.key]&&RS[x.key].r===0),exOk=it.filter(x=>esPreg(x));
-  const cnt=l=>l.filter(esPreg).length;
-  $('pBody').innerHTML=`<div class="popts"><h3>Fes un test</h3><p>Preguntes amb 4 opcions. Recorda la història per trobar la resposta. Si no te'n surts, demana una pista.</p>
-    <button class="opt" data-ex="pend" ${cnt(pend)?'':'disabled'}><span class="plate">${cnt(pend)}</span><b>Les que encara no saps</b><small>${cnt(pend)?'Recomanat per avançar':'Ja les saps totes'}</small></button>
-    <button class="opt" data-ex="err" ${cnt(errs)?'':'disabled'}><span class="plate bad">${cnt(errs)}</span><b>Les que has fallat</b><small>${cnt(errs)?'Errors del darrer test de cada pregunta':'Encara no tens errors guardats'}</small></button>
-    <button class="opt" data-ex="tot" ${exOk.length?'':'disabled'}><span class="plate">${exOk.length}</span><b>Totes${blocNom?' de '+esc(blocNom):' del tema'}</b><small>Examen complet en ordre aleatori</small></button>
-    <details class="alt-mode"><summary>Repàs amb targetes, sense opcions</summary>
-    <button class="opt" data-go="pend" ${pend.length?'':'disabled'}><span class="plate">${pend.length}</span><b>Targetes que no saps</b><small>Mires la pregunta i gires la targeta</small></button>
-    <button class="opt" data-go="tot"><span class="plate">${it.length}</span><b>Totes les targetes</b><small>Per repassar-ho tot de cop</small></button>
-    <label class="chkrow"><input type="checkbox" id="pHard" ${P.hard?'checked':''}> Mode difícil: amaga també les fitxes</label></details></div>`;
-  P._err=errs;
+  P._it=it;P._pend=pend;P.em=lsGet('mnemo-mode')=='st'?'st':'ex';pOpts();
   $('pActs').innerHTML='';$('pActs').hidden=true;
-  P._it=it;P._pend=pend;
-  const f=$('pBody').querySelector('.opt:not([disabled])');if(f)f.focus();
+
 }
 function pHead(){
   const p=parts(tema);
@@ -767,10 +763,32 @@ function closePract(fromRoute){
 }
 
 /* ---------- test tipus examen: 4 opcions, pista, encerts i errors ---------- */
-const RSK='mnemo-resultats';
+
+function pOpts(){
+  const it=P._it,pend=P._pend,m=P.em,R=resM(m),ok=x=>esPregM(x,m),cnt=l=>l.filter(ok).length;
+  const errs=it.filter(x=>R[x.key]&&R[x.key].r===0),encs=it.filter(x=>R[x.key]&&R[x.key].r===1),blocNom=P.bloc;
+  P._err=errs;P._enc=encs;
+  const txt=m=='ex'?`<p>Et surt la dada i has de triar la resposta entre 4 opcions. Recorda la història per trobar-la. Si no te'n surts, demana una pista.</p>`
+    :`<p>Et surt la història (o la frase) i has de triar de què tracta entre 4 opcions. Serveix per fixar què vol dir cada escena.</p>`;
+  $('pBody').innerHTML=`<div class="popts"><h3>Fes un test</h3>
+    <div class="seg" role="group" aria-label="Tipus de test"><button data-em="ex" aria-pressed="${m=='ex'}">Examen</button><button data-em="st" aria-pressed="${m=='st'}">Estudi</button></div>${txt}
+    <button class="opt" data-ex="pend" ${cnt(pend)?'':'disabled'}><span class="plate">${cnt(pend)}</span><b>Les que encara no saps</b><small>${cnt(pend)?'Recomanat per avançar':'Ja les saps totes'}</small></button>
+    <button class="opt" data-ex="err" ${cnt(errs)?'':'disabled'}><span class="plate bad">${cnt(errs)}</span><b>Les que has fallat</b><small>${cnt(errs)?'Les que vas fallar l\'últim cop':'Encara no tens errors guardats'}</small></button>
+    <button class="opt" data-ex="enc" ${cnt(encs)?'':'disabled'}><span class="plate good">${cnt(encs)}</span><b>Les que has encertat</b><small>${cnt(encs)?'Per repassar-les i no oblidar-les':'Encara no tens encerts guardats'}</small></button>
+    <button class="opt" data-ex="tot" ${cnt(it)?'':'disabled'}><span class="plate">${cnt(it)}</span><b>Totes${blocNom?' de '+esc(blocNom):' del tema'}</b><small>En ordre aleatori</small></button>
+    <details class="alt-mode"><summary>Repàs amb targetes, sense opcions</summary>
+    <button class="opt" data-go="pend" ${pend.length?'':'disabled'}><span class="plate">${pend.length}</span><b>Targetes que no saps</b><small>Mires la pregunta i gires la targeta</small></button>
+    <button class="opt" data-go="tot"><span class="plate">${it.length}</span><b>Totes les targetes</b><small>Per repassar-ho tot de cop</small></button>
+    <label class="chkrow"><input type="checkbox" id="pHard" ${P.hard?'checked':''}> Mode difícil: amaga també les fitxes</label></details></div>`;
+  $('pActs').innerHTML='';$('pActs').hidden=true;
+}
+const RSK='mnemo-resultats',RSEK='mnemo-estudi';
 let RS={};try{RS=JSON.parse(lsGet(RSK)||'{}')||{}}catch(e){RS={}}
-const guardaRes=(k,ok,pista)=>{const r=RS[k]||{ok:0,ko:0};if(ok)r.ok++;else r.ko++;r.r=ok?1:0;r.p=pista?1:0;r.d=Date.now();RS[k]=r;lsSet(RSK,JSON.stringify(RS));
-  if(!ok)setSap(k,false);else if(!pista)setSap(k,true)};
+let RSE={};try{RSE=JSON.parse(lsGet(RSEK)||'{}')||{}}catch(e){RSE={}}
+const resM=m=>m=='st'?RSE:RS;
+const guardaRes=(k,ok,pista,m)=>{const R=resM(m),r=R[k]||{ok:0,ko:0};if(ok)r.ok++;else r.ko++;r.r=ok?1:0;r.p=pista?1:0;r.d=Date.now();R[k]=r;lsSet(m=='st'?RSEK:RSK,JSON.stringify(R));
+  if(m=='st')return;if(!ok)setSap(k,false);else if(!pista)setSap(k,true)};
+const esPregM=(x,m)=>{if(m!='st')return esPreg(x);if(x.k=='N'){const c=tema.N[x.i];return c&&String(c.e||'').trim()&&String(c.t||'').trim()}const w=tema.W[x.i];return w&&String(w.f||'').trim()&&String(w.g||'').trim()};
 const esPreg=x=>{if(x.k=='N'){const c=tema.N[x.i];return c&&String(c.n||'').trim()}const w=tema.W[x.i];return w&&(w.l||[]).some(([k,v])=>(v||k).trim())};
 const forma=s=>String(s).trim().toLowerCase().replace(/\d+/g,'#').replace(/s\b/g,'');
 const muta=s=>{const toks=[...String(s).matchAll(/\d+/g)];const out=new Set();if(!toks.length)return [];
@@ -795,8 +813,15 @@ function opcionsW(w){
   shuffle(tema.W.filter(x=>x!==w).flatMap(x=>(x.l||[]).map(([k,v])=>v||k))).forEach(add);
   shuffle(D.temes.filter(t=>t!==tema).flatMap(t=>t.W).flatMap(x=>(x.l||[]).map(([k,v])=>v||k))).slice(0,40).forEach(add);
   return {ok,ops:shuffle([ok,...tria])}}
+function opcionsTema(o,camp,llista){
+  const ok=String(o[camp]).trim(),seen=new Set([ok.toLowerCase()]),tria=[];
+  const add=v=>{v=String(v||'').trim();if(v&&!seen.has(v.toLowerCase())&&tria.length<3){seen.add(v.toLowerCase());tria.push(v)}};
+  if(camp=='t')shuffle(llista(tema).filter(x=>x!==o&&x.b==o.b)).forEach(x=>add(x[camp]));
+  shuffle(llista(tema).filter(x=>x!==o)).forEach(x=>add(x[camp]));
+  shuffle(D.temes.filter(t=>t!==tema).flatMap(llista)).slice(0,40).forEach(x=>add(x[camp]));
+  return {ok,ops:shuffle([ok,...tria])}}
 function eGo(list){
-  list=list.filter(esPreg);if(!list.length)return;
+  const m=P.em||'ex';list=list.filter(x=>esPregM(x,m));if(!list.length)return;
   practicat[tema.id]=Date.now();lsSet(PR,JSON.stringify(practicat));
   P.mode='ex';P.items=shuffle(list);P.pos=0;P.ok=0;P.ko=[];P.np=0;eShow()}
 function eShow(){
@@ -804,7 +829,13 @@ function eShow(){
   const o=x.k=='N'?tema.N[x.i]:tema.W[x.i];
   const col=x.k=='N'?((tema.blocs.find(b=>b.id==o.b)||{}).color||'#e0123a'):'var(--gold)';
   let q,ops,ok,pista;
-  if(x.k=='N'){ops=opcionsN(o);ok=String(o.n).trim();q=`<span class="tag">Quina és la xifra?</span><h3>${esc(o.t)}</h3>`;
+  if(P.em=='st'){
+    if(x.k=='N'){const r=opcionsTema(o,'t',t=>t.N);ops=r.ops;ok=r.ok;q=`<span class="tag">De què tracta aquesta història?</span><p class="scene big">${o.e}</p>`;
+      const bl=(tema.blocs.find(b=>b.id==o.b)||{}).nom;pista=`<p>${bl?`Apartat: <b>${esc(bl)}</b> · `:''}La xifra és <b>${esc(o.n)}</b></p><div class="pegs">${peg(o.p)}${chip(o.u)}${chip(o.d)}</div>`}
+    else{const r=opcionsTema(o,'g',t=>t.W);ops=r.ops;ok=r.ok;q=`<span class="tag">De què tracta aquesta frase?</span><div class="phr">${esc(o.f)}</div>`;
+      const els=(o.l||[]).filter(([k,v])=>v);pista=els.length?`<p>Un dels elements és <b>${esc(els[0][1])}</b></p>`:`<p>Inicials: ${(o.l||[]).map(([k])=>esc(k)).join(' · ')}</p>`}
+  }
+  else if(x.k=='N'){ops=opcionsN(o);ok=String(o.n).trim();q=`<span class="tag">Quina és la xifra?</span><h3>${esc(o.t)}</h3>`;
     pista=(o.e?`<p class="scene">${o.e}</p>`:'')+`<div class="pegs">${peg(o.p)}${chip(o.u)}${chip(o.d)}</div>`}
   else{const r=opcionsW(o);ops=r.ops;ok=r.ok;q=`<span class="tag">Quin d'aquests en forma part?</span><h3>${esc(o.g)}</h3>`;
     pista=`<div class="words"><div class="phr">${esc(o.f)}</div><p class="hint">Inicials: ${(o.l||[]).map(([k])=>esc(k)).join(' · ')}</p></div>`}
@@ -822,11 +853,11 @@ function eShow(){
 function eHint(){const c=P.cur;if(!c||c.done||c.usedHint)return;c.usedHint=true;P.np++;$('ePista').hidden=false;$('eHint').disabled=true;$('eHint').textContent='Pista mostrada';$('ePista').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function eAnswer(i){
   const c=P.cur;if(!c||c.done)return;c.done=true;
-  const enc=c.ops[i]===c.ok;guardaRes(c.x.key,enc,c.usedHint);
+  const enc=c.ops[i]===c.ok;guardaRes(c.x.key,enc,c.usedHint,P.em);
   if(enc)P.ok++;else P.ko.push(c.x);
   document.querySelectorAll('#eOps .eop').forEach((b,j)=>{b.disabled=true;if(c.ops[j]===c.ok)b.classList.add('good');else if(j==i)b.classList.add('bad')});
   const fb=$('eFb');fb.hidden=false;
-  fb.innerHTML=enc?`<p class="okc"><b>Encert!</b>${c.usedHint?' Amb pista: es guarda com a encert, però encara no la marquem com a sabuda.':' Es guarda com a encert.'}</p>`
+  fb.innerHTML=enc?`<p class="okc"><b>Encert!</b>${P.em=='st'?' Es guarda com a encert.':c.usedHint?' Amb pista: es guarda com a encert, però encara no la marquem com a sabuda.':' Es guarda com a encert.'}</p>`+(P.em=='st'&&c.x.k=='N'?`<p>La xifra és <b>${esc(c.o.n)}</b>.</p>`:'')
     :`<p class="koc"><b>Error.</b> La resposta és <b>${esc(c.ok)}</b>. Es guarda com a error per repassar-la.</p>`+(c.usedHint?'':`<div class="epista">${c.pista}</div>`);
   $('pActs').innerHTML=`<div class="in"><button class="b-ok" id="eNext">${P.pos+1<P.items.length?'Següent pregunta':'Veure el resultat'}</button></div>`;
   $('eNext').focus();fb.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -836,13 +867,15 @@ function eEnd(){
   $('pActs').hidden=true;$('pActs').innerHTML='';
   const nota=n?Math.round(100*P.ok/n)/10:0;
   $('pBody').innerHTML=`<div class="pend"><p class="big">${P.ok}<small> / ${n}</small></p><p>Nota: <b>${String(nota).replace('.',',')}</b> sobre 10${P.np?` · ${P.np} ${P.np==1?'pista':'pistes'}`:''}</p>${bar({tot:n,ok:P.ok})}
-    ${P.ko.length?`<div class="elist"><h4>Errors guardats</h4>${P.ko.map(x=>{const o=x.k=='N'?tema.N[x.i]:tema.W[x.i];return `<p><span>${esc(x.k=='N'?o.t:o.g)}</span><b>${esc(x.k=='N'?o.n:o.f)}</b></p>`}).join('')}</div>`:'<p>Cap error. Molt bé!</p>'}
+    ${P.ko.length?`<div class="elist"><h4>Errors guardats</h4>${P.ko.map(x=>{const o=x.k=='N'?tema.N[x.i]:tema.W[x.i];return P.em=='st'&&x.k=='W'?`<p><span>${esc(o.f)}</span><b>${esc(o.g)}</b></p>`:`<p><span>${esc(x.k=='N'?o.t:o.g)}</span><b>${esc(x.k=='N'?o.n:o.f)}</b></p>`}).join('')}</div>`:'<p>Cap error. Molt bé!</p>'}
     <p class="hint">Del tema en saps ${all.ok} de ${all.tot}.</p>
-    <div class="btns">${P.ko.length?`<button class="cta" data-exagain="1">${PLAY}Repeteix els ${P.ko.length} errors</button>`:''}<button class="cta alt" id="pBack">Torna al tema</button></div></div>`;
+    <div class="btns">${P.ko.length?`<button class="cta" data-exagain="1">${PLAY}Repeteix els ${P.ko.length} errors</button>`:''}<button class="cta alt" data-menu="1">Un altre test</button><button class="cta alt" id="pBack">Torna al tema</button></div></div>`;
   const b=$('pBody').querySelector('.cta');if(b)b.focus();
 }
 $('vPract').addEventListener('click',e=>{
-  const ex=e.target.closest('[data-ex]');if(ex){eGo(ex.dataset.ex=='pend'?P._pend:ex.dataset.ex=='err'?P._err:P._it);return}
+  const em=e.target.closest('[data-em]');if(em){P.em=em.dataset.em;lsSet('mnemo-mode',P.em);pOpts();return}
+  if(e.target.closest('[data-menu]')){P.mode=null;P.cur=null;P.items=[];P._pend=P._it.filter(x=>!sap(x.key));pOpts();return}
+  const ex=e.target.closest('[data-ex]');if(ex){const d=ex.dataset.ex;eGo(d=='pend'?P._pend:d=='err'?P._err:d=='enc'?P._enc:P._it);return}
   const eo=e.target.closest('[data-o]');if(eo){eAnswer(+eo.dataset.o);return}
   if(e.target.closest('#eHint')){eHint();return}
   if(e.target.closest('#eNext')){P.pos++;eShow();return}
